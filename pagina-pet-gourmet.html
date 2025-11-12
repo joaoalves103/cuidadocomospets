@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livro de Receitas Pet Gourmet - Transforme a Alimentação do Seu Pet</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 18px 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            margin: 20px 0;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+
+        .cta-button.secondary {
+            background: #4CAF50;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .cta-button.secondary:hover {
+            background: #45a049;
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+        }
+
+        .guarantee-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+
+        /* Book Image */
+        .book-image {
+            margin: 40px 0;
+        }
+
+        .book-image img {
+            max-width: 400px;
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Problems Section */
+        .problems {
+            background: #f8f9fa;
+            padding: 60px 20px;
+        }
+
+        .problems h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .problem-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .problem-card h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .benefits h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .benefit-card h3 {
+            color: #667eea;
+            margin: 15px 0;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: #f8f9fa;
+            padding: 60px 20px;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .pet-stories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto 50px;
+        }
+
+        .pet-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .pet-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .pet-info {
+            padding: 20px;
+        }
+
+        .pet-name {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.2rem;
+        }
+
+        .pet-breed {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .pet-transformation {
+            margin-top: 10px;
+            line-height: 1.8;
+        }
+
+        /* Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .reviewer-name {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        /* Recipes Section */
+        .recipes {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .recipes h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .recipe-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .recipe-info {
+            padding: 20px;
+        }
+
+        .recipe-info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .recipe-time {
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .pricing h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .price-box {
+            background: white;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        .current-price {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+
+        .installments {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .features-list {
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            list-style: none;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .stats {
+                gap: 20px;
+            }
+
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+
+            .current-price {
+                font-size: 2rem;
+            }
+        }
+
+        /* Pulse animation for CTA buttons */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(255, 107, 107, 0.8);
+            }
+            100% {
+                box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+            }
+        }
+
+        .cta-button {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Transforme a Alimentação<br>do Seu Pet com<br>Receitas Naturais</h1>
+            <p>Descubra o segredo para pets mais saudáveis, felizes e cheios de energia com nosso livro de receitas nutritivas e saborosas!</p>
+            
+            <a href="https://pay.kiwify.com.br/fFMvdBJ" class="cta-button">QUERO MEU LIVRO AGORA</a>
+            
+            <div class="guarantee-badge">
+                ✓ Garantia de 7 dias ou seu dinheiro de volta
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">+5.000</span>
+                    <span class="stat-label">Pets Felizes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Receitas Testadas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4.9/5</span>
+                    <span class="stat-label">Avaliação</span>
+                </div>
+            </div>
+
+            <div class="book-image">
+                <img src="unnamed.jpg" alt="Capa do Livro de Receitas Pet Gourmet">
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section class="problems">
+        <div class="container">
+            <h2>Seu Pet Está Comendo Bem?</h2>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">😔</div>
+                    <h3>Ração Industrial</h3>
+                    <p>Cheia de conservantes, corantes e ingredientes artificiais que podem prejudicar a saúde do seu pet</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">💰</div>
+                    <h3>Gastos Altos</h3>
+                    <p>Rações de qualidade custam uma fortuna e ainda não garantem nutrição completa</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">😢</div>
+                    <h3>Sem Graça</h3>
+                    <p>Seu pet não se alimenta bem, perde o apetite e você fica preocupado</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2>Benefícios da Alimentação Natural</h2>
+            <div class="benefit-grid">
+                <div class="benefit-card">
+                    <div class="problem-icon">💚</div>
+                    <h3>Saúde Melhor</h3>
+                    <p>Reduz alergias, melhora a digestão e fortalece o sistema imunológico</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="problem-icon">✨</div>
+                    <h3>Pelo Brilhante</h3>
+                    <p>Pelo mais macio, brilhante e com menos queda</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="problem-icon">⚡</div>
+                    <h3>Mais Energia</h3>
+                    <p>Seu pet fica mais ativo, brincalhão e com disposição</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="problem-icon">❤️</div>
+                    <h3>Vida Mais Longa</h3>
+                    <p>Alimentação natural pode aumentar a expectativa de vida em até 3 anos</p>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <a href="https://pay.kiwify.com.br/fFMvdBJ" class="cta-button secondary">GARANTIR MEU DESCONTO AGORA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pet Stories -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>Pets Felizes e Saudáveis</h2>
+            <p style="text-align: center; margin-bottom: 40px; font-size: 1.1rem;">Veja a transformação que a alimentação natural pode fazer no seu pet!</p>
+            
+            <div class="pet-stories">
+                <div class="pet-card">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=YURJanmYdj5Vv5SQLeYRCtuF87%2FaOWHrf3IUxd8zWOOOT5rWTcGRgMmosgg5YmNKDpXoodTilh6OXmCqo5EqtTdTOv5eZNpiN4MaLkZF2gro5aH%2Bt%2FfbOVpaxp3hev1i5DxbD%2BTdiHTFv3s%3D&u2=wx8m5HqILNi1CSSy&width=1024" alt="Thor - Labrador">
+                    <div class="pet-info">
+                        <div class="pet-name">Thor</div>
+                        <div class="pet-breed">Labrador - 3 anos</div>
+                        <div class="pet-transformation">
+                            <strong>Antes:</strong> Coceira constante<br>
+                            <strong>Depois:</strong> Pelagem brilhante
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card">
+                    <img src="istockphoto-1503385646-612x612.jpg" alt="Luna - Persa">
+                    <div class="pet-info">
+                        <div class="pet-name">Luna</div>
+                        <div class="pet-breed">Persa - 2 anos</div>
+                        <div class="pet-transformation">
+                            <strong>Antes:</strong> Sem apetite<br>
+                            <strong>Depois:</strong> Energética
+                        </div>
+                    </div>
+                </div>
+                <div class="pet-card">
+                    <img src="cachorro_1756373113145.webp" alt="Rex - Beagle">
+                    <div class="pet-info">
+                        <div class="pet-name">Rex</div>
+                        <div class="pet-breed">Beagle - 4 anos</div>
+                        <div class="pet-transformation">
+                            <strong>Antes:</strong> Alergias frequentes<br>
+                            <strong>Depois:</strong> Zero alergias
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipes Section -->
+    <section class="recipes">
+        <div class="container">
+            <h2>Amostra das Nossas Receitas</h2>
+            <div class="recipe-grid">
+                <div class="recipe-card">
+                    <img src="comida_para_cachorro_cacarola_de_carne_e_graos_alimentacao_natural_para_cachorro_79_1_b1ef0616e4a7df443316ec97c00787fe.webp" alt="Stew de Frango e Legumes">
+                    <div class="recipe-info">
+                        <h3>Stew de Frango e Legumes</h3>
+                        <p>Comida caseira nutritiva com frango, cenoura, batata-doce e ervas naturais</p>
+                        <div class="recipe-time">⏱️ 30 min</div>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <img src="img-6626.avif"Salmão com Arroz">
+                    <div class="recipe-info">
+                        <h3>Salmão com Arroz</h3>
+                        <p>Receita rica em ômega 3 para pelagem saudável e coração forte</p>
+                        <div class="recipe-time">⏱️ 25 min</div>
+                    </div>
+                </div>
+                <div class="recipe-card">
+                    <img src="https://sspark.genspark.ai/cfimages?u1=EWP%2F9szb6yZ%2BNDUD7DkJf0tvHN7J7y90XFdx6FWqoynU6MV2xDm38EvtIPhUQ8ji5Tq%2F%2B01i9cMhL824mdazfKnFr3gPthvwAxQRKAR8%2FGPpGuOMJWWt6GcEUhFBg6Fi%2BQ%3D%3D&u2=R6kIkCJ%2F%2BToxG%2Bfr&width=1024" alt="Biscoitos de Fruta">
+                    <div class="recipe-info">
+                        <h3>Biscoitos de Fruta</h3>
+                        <p>Petiscos saudáveis com maçã, banana e aveia para treinamento</p>
+                        <div class="recipe-time">⏱️ 20 min</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <a href="https://pay.kiwify.com.br/fFMvdBJ" class="cta-button">QUERO TODAS AS RECEITAS</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>Quem Já Experimentou, Aprovou!</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-text">"Meu Labrador melhorou muito! A dermatite desapareceu e agora ele tem muito mais energia para brincar. As receitas são simples e ele adora!"</div>
+                    <div class="reviewer-name">⭐⭐⭐⭐⭐ Thor - Labrador</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-text">"Minha gatinha agora come com vontade e o pelo ficou muito mais bonito. As receitas são práticas e ela adora! Vale cada centavo!"</div>
+                    <div class="reviewer-name">⭐⭐⭐⭐⭐ Mimi - Persa</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-text">"Meu Golden Retriever ficou mais ativo e brincalhão! A pelagem dele nunca esteve tão bonita. As receitas são simples e ele adora o sabor!"</div>
+                    <div class="reviewer-name">⭐⭐⭐⭐⭐ Max - Golden Retriever</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-text">"Meu Bulldog ficou mais saudável e energético! A alimentação natural fez toda a diferença. As receitas são incríveis e ele adora!"</div>
+                    <div class="reviewer-name">⭐⭐⭐⭐⭐ Bob - Bulldog Francês</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-text">"Economizo dinheiro e meu Beagle está mais saudável que nunca. As receitas são fáceis de fazer e ele adora o sabor!"</div>
+                    <div class="reviewer-name">⭐⭐⭐⭐⭐ Rocky - Beagle</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing">
+        <div class="container">
+            <h2>Garanta Já Seu Livro de Receitas Pet Gourmet!</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 30px;">Por tempo limitado com 50% de desconto e garantia de 7 dias</p>
+            
+            <div class="price-box">
+                <div class="old-price">De: R$ 33,00</div>
+                <div class="current-price">R$ 15,90</div>
+                
+                <ul class="features-list">
+                    <li>100+ Receitas Testadas e Aprovadas</li>
+                    <li>Guia de Nutrição Completo</li>
+                    <li>Tabela de Porções por Porte</li>
+                    <li>Receitas para Pets com Alergias</li>
+                    <li>Bônus: 20 Receitas de Petiscos Saudáveis</li>
+                    <li>Suporte Via WhatsApp</li>
+                </ul>
+                
+                <a href="https://pay.kiwify.com.br/fFMvdBJ" class="cta-button">COMPRAR AGORA COM DESCONTO</a>
+                
+                <div style="margin-top: 20px; color: #666; font-size: 0.9rem;">
+                    🔒 Pagamento 100% seguro | ✓ Garantia de 7 dias
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Livro de Receitas Pet Gourmet. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">Este produto não substitui a orientação de um veterinário.</p>
+        </div>
+    </footer>
+</body>
+</html>
